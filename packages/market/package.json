@@ -1,0 +1,23 @@
+{
+  "name": "@Home-Data/market",
+  "type": "module",
+  "exports": {
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "check-types": "tsc --noEmit",
+    "sync:shenzhen": "bun src/cli/sync-shenzhen.ts",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@Home-Data/db": "workspace:*",
+    "drizzle-orm": "catalog:",
+    "varlock": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@Home-Data/config": "workspace:*",
+    "@types/bun": "^1.3.0",
+    "typescript": "^6.0.3"
+  }
+}

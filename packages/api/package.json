@@ -11,6 +11,7 @@
   "dependencies": {
     "@Home-Data/auth": "workspace:*",
     "@Home-Data/db": "workspace:*",
+    "@Home-Data/market": "workspace:*",
     "@trpc/client": "catalog:",
     "@trpc/server": "catalog:",
     "zod": "catalog:"

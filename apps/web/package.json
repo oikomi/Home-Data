@@ -3,17 +3,18 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --port 3001",
+    "auth:generate": "varlock run -- bun x auth@latest generate --config src/services.ts --output ../../packages/db/src/schema/auth.ts --yes",
     "build": "next build",
     "check-types": "tsc --noEmit",
-    "start": "next start",
+    "dev": "next dev --port 26710",
     "env:generate": "varlock codegen",
-    "auth:generate": "varlock run -- bun x auth@latest generate --config src/services.ts --output ../../packages/db/src/schema/auth.ts --yes"
+    "start": "next start"
   },
   "dependencies": {
     "@Home-Data/api": "workspace:*",
     "@Home-Data/auth": "workspace:*",
     "@Home-Data/db": "workspace:*",
+    "@Home-Data/market": "workspace:*",
     "@Home-Data/ui": "workspace:*",
     "@swc/helpers": "^0.5.24",
     "@tanstack/react-form": "catalog:",

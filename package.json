@@ -1,6 +1,7 @@
 {
   "name": "Home-Data",
   "private": true,
+  "type": "module",
   "workspaces": {
     "packages": [
       "apps/*",
@@ -26,27 +27,31 @@
       "drizzle-orm": "1.0.0-rc.6"
     }
   },
-  "type": "module",
   "scripts": {
-    "dev": "turbo run dev",
+    "auth:generate": "cd apps/web && bun run auth:generate",
     "build": "turbo run build",
+    "check": "ultracite check",
     "check-types": "turbo run check-types",
-    "dev:native": "turbo run dev -F native --",
-    "dev:web": "turbo run dev -F web --",
-    "db:push": "turbo run db:push -F @Home-Data/db --",
-    "db:studio": "turbo run db:studio -F @Home-Data/db --",
+    "db:down": "turbo run db:down -F @Home-Data/db --",
     "db:generate": "bun run --filter @Home-Data/db db:generate",
     "db:migrate": "turbo run db:migrate -F @Home-Data/db --",
+    "db:push": "turbo run db:push -F @Home-Data/db --",
     "db:start": "turbo run db:start -F @Home-Data/db --",
-    "db:watch": "turbo run db:watch -F @Home-Data/db --",
     "db:stop": "turbo run db:stop -F @Home-Data/db --",
-    "db:down": "turbo run db:down -F @Home-Data/db --",
-    "env:generate": "varlock codegen --path ./apps/web/ && varlock codegen --path ./apps/native/ && varlock codegen --path ./packages/db/",
-    "postinstall": "varlock codegen --path ./apps/web/ && varlock codegen --path ./apps/native/ && varlock codegen --path ./packages/db/",
-    "auth:generate": "cd apps/web && bun run auth:generate",
-    "check": "ultracite check",
+    "db:studio": "turbo run db:studio -F @Home-Data/db --",
+    "db:watch": "turbo run db:watch -F @Home-Data/db --",
+    "dev": "turbo run dev",
+    "dev:native": "turbo run dev -F native --",
+    "dev:web": "turbo run dev -F web --",
+    "env:generate": "varlock codegen --path ./apps/web/ && varlock codegen --path ./apps/native/ && varlock codegen --path ./packages/db/ && varlock codegen --path ./packages/market/",
     "fix": "ultracite fix",
-    "prepare": "husky"
+    "postinstall": "varlock codegen --path ./apps/web/ && varlock codegen --path ./apps/native/ && varlock codegen --path ./packages/db/ && varlock codegen --path ./packages/market/",
+    "prepare": "husky",
+    "sync:shenzhen": "bun run --filter @Home-Data/market sync:shenzhen",
+    "test": "turbo run test"
+  },
+  "overrides": {
+    "@next/env": "npm:@varlock/nextjs-integration@2.0.1"
   },
   "dependencies": {
     "zod": "catalog:"
@@ -61,9 +66,6 @@
     "typescript": "^6.0.3",
     "ultracite": "8.3.2",
     "varlock": "catalog:"
-  },
-  "overrides": {
-    "@next/env": "npm:@varlock/nextjs-integration@2.0.1"
   },
   "packageManager": "bun@1.4.5"
 }
