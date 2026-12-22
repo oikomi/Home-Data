@@ -53,14 +53,14 @@ From `apps/native`, run the `ios` script for iOS or the `android` script for And
 
 `/shenzhen` 页面展示深圳二手房的每日成交套数和面积，数据来自[深圳市政府数据开放平台](https://opendata.sz.gov.cn/data/dataSet/toDataDetails/29200_01903513)，不含价格。
 
-1. 在平台注册，提交应用并订阅该接口，然后在个人中心查看 `appKey`。
-2. 把它填进 `packages/market/config/shenzhen.json` 的 `appKey`。`appKey` 不从环境变量读取；该文件随代码提交，能看到仓库的人都能看到它。
-3. 建表并同步：
+建表并同步：
 
-   ```bash
-   bun run db:push
-   bun run sync:shenzhen
-   ```
+```bash
+bun run db:push
+bun run sync:shenzhen
+```
+
+接口的 `appKey` 写在 `packages/market/config/shenzhen.json`，不从环境变量读取。该文件随代码提交，能看到仓库的人都能看到它。要换成自己的 `appKey`，在平台注册，提交应用并订阅该接口，然后在个人中心查看。
 
 首次运行读取全部历史，之后只读取最近入库的数据，可以每天重复运行。要重新核对全部历史，运行 `bun run sync:shenzhen --full`。
 
