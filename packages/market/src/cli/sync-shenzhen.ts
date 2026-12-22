@@ -39,6 +39,9 @@ const main = async (): Promise<void> => {
 		if (result.duplicates > 0) {
 			lines.push(`跳过重复行 ${result.duplicates} 行`);
 		}
+		if (result.renamed > 0) {
+			lines.push(`统一区名写法 ${result.renamed} 行`);
+		}
 		if (result.invalid.length > 0) {
 			lines.push(
 				`跳过无效行 ${result.invalid.length} 行：${preview(result.invalid)}`

@@ -1,13 +1,23 @@
 import type { ShenzhenDeal } from "./client";
 import { CITY_TOTAL, USAGE_TOTAL } from "./constants";
 
+const DISTRICT_SUFFIX = /区$/u;
+
+const businessKey = ({ dealDate, district, usage }: ShenzhenDeal): string =>
+	`${dealDate}|${district}|${usage}`;
+
+const laterRecordId = (a: ShenzhenDeal, b: ShenzhenDeal): string =>
+	Number(a.sourceRecordId) > Number(b.sourceRecordId)
+		? a.sourceRecordId
+		: b.sourceRecordId;
+
 /** 同一业务键出现多次时，保留官方序号最大（最后入库）的一条。 */
 export const dedupeDeals = (
 	deals: ShenzhenDeal[]
 ): { deals: ShenzhenDeal[]; duplicates: number } => {
 	const latest = new Map<string, ShenzhenDeal>();
 	for (const deal of deals) {
-		const key = `${deal.dealDate}|${deal.district}|${deal.usage}`;
+		const key = businessKey(deal);
 		const existing = latest.get(key);
 		if (
 			!existing ||
@@ -20,6 +30,43 @@ export const dedupeDeals = (
 		deals: [...latest.values()],
 		duplicates: deals.length - latest.size,
 	};
+};
+
+/**
+ * 把“罗湖区”并入“罗湖”，同一天同用途的套数和面积相加。
+ *
+ * 官方在 2022 年 5 月至 8 月混用过两种区名，同一天的两行各记一部分成交，
+ * 相加才等于全市合计，所以不能当成重复行只留一条。
+ * 必须在 dedupeDeals 之后调用，否则重复入库的行会被加两遍。
+ */
+export const mergeDistrictAliases = (
+	deals: ShenzhenDeal[]
+): { deals: ShenzhenDeal[]; renamed: number } => {
+	const merged = new Map<string, ShenzhenDeal>();
+	let renamed = 0;
+	for (const original of deals) {
+		const deal = {
+			...original,
+			district: original.district.replace(DISTRICT_SUFFIX, ""),
+		};
+		if (deal.district !== original.district) {
+			renamed += 1;
+		}
+		const key = businessKey(deal);
+		const existing = merged.get(key);
+		merged.set(
+			key,
+			existing
+				? {
+						...existing,
+						dealCount: existing.dealCount + deal.dealCount,
+						dealArea: existing.dealArea + deal.dealArea,
+						sourceRecordId: laterRecordId(existing, deal),
+					}
+				: deal
+		);
+	}
+	return { deals: [...merged.values()], renamed };
 };
 
 /**

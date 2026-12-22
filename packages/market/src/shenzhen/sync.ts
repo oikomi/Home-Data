@@ -6,7 +6,11 @@ import { fetchShenzhenDeals } from "./client";
 import { SHENZHEN_SOURCE } from "./constants";
 import { addDays, todayInShanghai } from "./dates";
 import { getLatestShenzhenDate } from "./overview";
-import { dedupeDeals, findInconsistentDates } from "./quality";
+import {
+	dedupeDeals,
+	findInconsistentDates,
+	mergeDistrictAliases,
+} from "./quality";
 
 /** 增量同步往回多取几天，覆盖官方事后的补录和修正。 */
 const OVERLAP_DAYS = 7;
@@ -26,6 +30,8 @@ export interface SyncShenzhenResult {
 	invalid: string[];
 	latestDate: string | null;
 	mode: "full" | "incremental";
+	/** 区名带“区”字、已并入标准写法的行数。 */
+	renamed: number;
 	written: number;
 }
 
@@ -44,7 +50,8 @@ export const syncShenzhenDeals = async ({
 			},
 		}),
 	});
-	const { deals, duplicates } = dedupeDeals(records);
+	const { deals: uniqueDeals, duplicates } = dedupeDeals(records);
+	const { deals, renamed } = mergeDistrictAliases(uniqueDeals);
 
 	// 先全部取回再一次性提交，页面不会读到只写了一半的数据。
 	const written = await db.transaction(async (tx) => {
@@ -83,6 +90,7 @@ export const syncShenzhenDeals = async ({
 		fetched: records.length + invalid.length,
 		written,
 		duplicates,
+		renamed,
 		invalid,
 		inconsistentDates: findInconsistentDates(deals),
 		latestDate: await getLatestShenzhenDate(db),
