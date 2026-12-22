@@ -1,0 +1,69 @@
+{
+  "name": "Home-Data",
+  "private": true,
+  "workspaces": {
+    "packages": [
+      "apps/*",
+      "packages/*"
+    ],
+    "catalog": {
+      "zod": "^4.6.7",
+      "@types/node": "^26.6.12",
+      "varlock": "1.26.0",
+      "lucide-react": "^1.92.0",
+      "next-themes": "^0.4.6",
+      "sonner": "^2.0.8",
+      "@trpc/server": "^11.36.15",
+      "@trpc/client": "^11.36.15",
+      "@trpc/tanstack-react-query": "^11.36.15",
+      "@tanstack/react-query": "^5.108.7",
+      "better-auth": "1.7.30",
+      "@tanstack/react-form": "^1.33.6",
+      "@tailwindcss/postcss": "^4.3.5",
+      "@types/react-dom": "^19.3.0",
+      "tailwindcss": "^4.3.5",
+      "@better-auth/expo": "1.7.30",
+      "drizzle-orm": "1.0.0-rc.6"
+    }
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "check-types": "turbo run check-types",
+    "dev:native": "turbo run dev -F native --",
+    "dev:web": "turbo run dev -F web --",
+    "db:push": "turbo run db:push -F @Home-Data/db --",
+    "db:studio": "turbo run db:studio -F @Home-Data/db --",
+    "db:generate": "bun run --filter @Home-Data/db db:generate",
+    "db:migrate": "turbo run db:migrate -F @Home-Data/db --",
+    "db:start": "turbo run db:start -F @Home-Data/db --",
+    "db:watch": "turbo run db:watch -F @Home-Data/db --",
+    "db:stop": "turbo run db:stop -F @Home-Data/db --",
+    "db:down": "turbo run db:down -F @Home-Data/db --",
+    "env:generate": "varlock codegen --path ./apps/web/ && varlock codegen --path ./apps/native/ && varlock codegen --path ./packages/db/",
+    "postinstall": "varlock codegen --path ./apps/web/ && varlock codegen --path ./apps/native/ && varlock codegen --path ./packages/db/",
+    "auth:generate": "cd apps/web && bun run auth:generate",
+    "check": "ultracite check",
+    "fix": "ultracite fix",
+    "prepare": "husky"
+  },
+  "dependencies": {
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@Home-Data/config": "workspace:*",
+    "@biomejs/biome": "2.6.9",
+    "@types/node": "catalog:",
+    "husky": "latest",
+    "lefthook": "latest",
+    "turbo": "^2.11.15",
+    "typescript": "^6.0.3",
+    "ultracite": "8.3.2",
+    "varlock": "catalog:"
+  },
+  "overrides": {
+    "@next/env": "npm:@varlock/nextjs-integration@2.0.1"
+  },
+  "packageManager": "bun@1.4.5"
+}

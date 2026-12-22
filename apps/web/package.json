@@ -1,0 +1,47 @@
+{
+  "name": "web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --port 3001",
+    "build": "next build",
+    "check-types": "tsc --noEmit",
+    "start": "next start",
+    "env:generate": "varlock codegen",
+    "auth:generate": "varlock run -- bun x auth@latest generate --config src/services.ts --output ../../packages/db/src/schema/auth.ts --yes"
+  },
+  "dependencies": {
+    "@Home-Data/api": "workspace:*",
+    "@Home-Data/auth": "workspace:*",
+    "@Home-Data/db": "workspace:*",
+    "@Home-Data/ui": "workspace:*",
+    "@swc/helpers": "^0.5.24",
+    "@tanstack/react-form": "catalog:",
+    "@tanstack/react-query": "catalog:",
+    "@trpc/client": "catalog:",
+    "@trpc/server": "catalog:",
+    "@trpc/tanstack-react-query": "catalog:",
+    "@varlock/nextjs-integration": "2.0.1",
+    "babel-plugin-react-compiler": "^1.0.0",
+    "better-auth": "catalog:",
+    "evlog": "^2.40.1",
+    "lucide-react": "catalog:",
+    "next": "^16.5.2",
+    "next-themes": "catalog:",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sonner": "catalog:",
+    "varlock": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@Home-Data/config": "workspace:*",
+    "@tailwindcss/postcss": "catalog:",
+    "@tanstack/react-query-devtools": "^5.108.7",
+    "@types/node": "catalog:",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "catalog:",
+    "tailwindcss": "catalog:",
+    "typescript": "^6.0.3"
+  }
+}

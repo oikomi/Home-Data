@@ -1,0 +1,3 @@
+{
+  "extends": "@Home-Data/config/tsconfig.base.json"
+}
